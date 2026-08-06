@@ -1,35 +1,16 @@
-import { BrowserRouter, Outlet, Route, Routes } from "react-router-dom";
-import React, { Suspense, lazy } from "react";
-import {
-  dashboard,
-  homePath,
-  loginPath,
-  rootPath
-} from "./routePaths";
+import { Route, Routes } from "react-router-dom";
+import Create from "./Pages/Create"
+import Home from "./Pages/Home"
+import Actions from "./Components/Actions"
 
-const AllRoutes = () => {
+const Router = () => {
   return (
-    <div className="w-[15vw] ml-2 fixed flex flex-col items-center">
-
-    <Suspense >
-      <BrowserRouter>
-        <Routes>
-          <Route path={rootPath} element={<Outlet />}>//--------------gives access to child component
-            <Route path='/todo' />  //------------showing / route component
-            {/* <Route path={loginPath} element={<Login />} /> */}
-            {/* <Route path={accessErrorPage} element={<AccessErrorPage />} /> */}
-            {/* <Route element={<ProtectedRoute />}>
-              <Route path={homePath} element={<Home />} />
-              <Route path={dashboard} element={<DashboardComponent />} />
-            </Route>
-            <Route path="*" element={<RouteNotFound />} /> */}
-          </Route>
-        </Routes>
-      </BrowserRouter>
-    </Suspense>
-    </div>
-
+    <Routes>
+      <Route path="/" element={<Home />} />
+      <Route path="/create" element={<Create />} />
+      <Route path="/actions" element={<Actions />} />
+    </Routes>
   );
 };
 
-export default AllRoutes;
+export default Router;
